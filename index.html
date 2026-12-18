@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081526">
+<title>CHEMIA AI — Trợ lý học Hóa</title>
+<style>
+:root{--bg:#071321;--panel:#101f32;--panel2:#14263c;--line:#263b53;--text:#eaf3ff;--muted:#9bb0c8;--cyan:#56d7e8;--blue:#6d9cff;--green:#54d6a0;--yellow:#ffd36e;--red:#ff7f89}
+*{box-sizing:border-box}html{overflow-x:hidden}body{margin:0;background:radial-gradient(circle at 15% 0%,#16304a 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#1a3049;color:var(--text);padding:10px 14px;border-radius:11px}button:hover{border-color:var(--cyan);transform:translateY(-1px)}button.primary{background:linear-gradient(120deg,#168da5,#416bd0);border:0}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{padding:24px 16px;background:#091827;border-right:1px solid var(--line);position:sticky;top:0;height:100vh}.brand{font-size:22px;font-weight:850;letter-spacing:1px}.brand span{color:var(--cyan)}.tag{color:var(--muted);font-size:12px;margin:4px 0 28px}.nav{display:grid;gap:7px}.nav button{text-align:left;background:transparent;border-color:transparent;color:#b8c9dc}.nav button.active,.nav button:hover{background:#17324a;color:white;border-color:#2e526b}.side-note{position:absolute;bottom:20px;left:16px;right:16px;color:var(--muted);font-size:12px;padding:12px;border:1px solid var(--line);border-radius:12px}.main{padding:28px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}.top h1{margin:0;font-size:clamp(24px,3vw,34px)}.top p{margin:5px 0 0;color:var(--muted)}.pill{border:1px solid #2b5265;color:var(--cyan);border-radius:999px;padding:7px 12px;font-size:12px}.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,var(--panel),#0d1b2c);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}.card h2,.card h3{margin:0 0 10px}.card p{color:var(--muted);margin:6px 0}.span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}.stat{font-size:30px;font-weight:800;color:var(--cyan)}.muted{color:var(--muted)}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.field{background:#091827;border:1px solid var(--line);color:var(--text);padding:11px 12px;border-radius:10px;min-width:0}.field:focus{outline:1px solid var(--cyan)}input.field{flex:1}.wide{width:100%}.result-list{display:grid;gap:9px;margin-top:14px}.result{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);background:#0b1a2a;border-radius:12px}.result strong{display:block}.result small{color:var(--muted)}.chip{font-size:11px;padding:3px 8px;border-radius:20px;background:#203c54;color:#a9e9f0}.table-wrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:550px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:#14283e;color:#bfeaf0}tr:hover td{background:#14283e}.element{font-weight:800;color:var(--cyan);font-size:20px}.formula{font-family:ui-monospace,monospace;color:#aee8d4}.notice{padding:12px 14px;border-left:3px solid var(--yellow);background:#302a1b;color:#ffe6ad;border-radius:8px;margin:12px 0}.safe{border-left-color:var(--green);background:#102b28;color:#baf4d8}.chat{height:310px;overflow:auto;background:#091827;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.bubble{padding:10px 12px;border-radius:12px;background:#1a3049;margin:8px 0;max-width:90%}.bubble.me{margin-left:auto;background:#16485a}.lab-zone{min-height:180px;border:1px dashed #4b6c83;border-radius:14px;padding:14px;background:radial-gradient(circle,#19344c,#0b1b2b)}.beaker{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #86b6ca;border-top:0;border-radius:4px 4px 18px 18px;width:105px;height:120px;margin:8px;background:linear-gradient(transparent 40%,#2b91a966 40%);color:#dffaff}.beaker small{font-size:11px}.quiz-option{display:block;width:100%;text-align:left;margin:7px 0}.flash{min-height:140px;display:grid;place-items:center;text-align:center;font-size:23px;font-weight:700;background:#10263b;border:1px solid var(--line);border-radius:14px;padding:20px}.footer{color:var(--muted);font-size:12px;margin-top:24px;text-align:center}a{color:var(--cyan)}@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:14px}.side-note{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.main{padding:18px}.span3,.span4,.span5,.span6,.span7,.span8{grid-column:span 12}}@media(min-width:901px) and (max-width:1150px){.span3,.span4{grid-column:span 6}}
+
+/* Periodic table redesign + mobile-first refinements */
+#elements .card{padding:clamp(12px,2.5vw,24px)}
+.periodic-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.periodic-head p{max-width:680px}
+.periodic-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.periodic-grid{display:grid;grid-template-columns:repeat(18,minmax(38px,1fr));gap:5px;overflow-x:auto;padding:5px 2px 12px;scrollbar-width:thin}
+.element-tile{position:relative;min-width:38px;min-height:62px;padding:5px 3px;border-radius:9px;border:1px solid #34506a;background:#173047;color:#eaf3ff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:.15s}
+.element-tile:hover{transform:translateY(-2px);border-color:#fff}
+.element-tile .z{font-size:9px;align-self:flex-start;color:#d4e4f5;line-height:1}
+.element-tile .sym{font-size:18px;font-weight:850;line-height:1.2}
+.element-tile .ename{font-size:8px;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.element-tile.alkali{background:#8c4b35}.element-tile.alkaline{background:#966a32}.element-tile.transition{background:#286b75}.element-tile.post{background:#3d658c}.element-tile.metalloid{background:#537b4d}.element-tile.nonmetal{background:#317b62}.element-tile.halogen{background:#66549b}.element-tile.noble{background:#3d5fa1}.element-tile.lanthanide{background:#76518e}.element-tile.actinide{background:#8a4d70}
+.periodic-placeholder{grid-column:span 1;min-height:1px}
+.periodic-legend{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.legend-item{font-size:11px;color:#d6e4f2;display:flex;align-items:center;gap:5px}
+.legend-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.element-detail{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:#0b1b2b;margin-top:14px}
+.element-detail-symbol{font-size:38px;font-weight:900;text-align:center;color:#7de4e9}
+.element-detail strong{font-size:18px}
+#elementRows{display:none}
+@media(max-width:700px){
+ .app{display:block}
+ .sidebar{position:sticky;top:0;z-index:20;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);backdrop-filter:blur(14px);background:#091827f2}
+ .brand{font-size:18px}.tag{display:none}
+ .nav{display:flex;gap:6px;margin-top:9px;padding-bottom:3px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+ .nav::-webkit-scrollbar{display:none}
+ .nav button{font-size:12px;padding:8px 10px;min-height:38px}
+ .main{padding:14px 12px 28px}
+ .top{align-items:flex-start;margin-bottom:16px}
+ .top .pill{font-size:10px;padding:6px 8px;white-space:nowrap}
+ .card{padding:14px;border-radius:15px}
+ .field{font-size:16px;min-height:44px}
+ button{min-height:42px}
+ .periodic-grid{grid-template-columns:repeat(18,44px);gap:4px}
+ .element-tile{min-width:44px;min-height:58px}
+ .periodic-head h2{font-size:20px}
+ .element-detail{grid-template-columns:70px 1fr}
+}
+@media(min-width:701px) and (max-width:1050px){.periodic-grid{grid-template-columns:repeat(18,minmax(34px,1fr));gap:3px}.element-tile{min-width:34px}}
+
+
+/* ===== Sidebar layout fix: independent scroll area, no overlap ===== */
+@media (min-width:901px) {
+  .app {
+    grid-template-columns: minmax(230px, 260px) minmax(0, 1fr);
+    align-items: start;
+  }
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    min-height: 0;
+    padding: 20px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    overflow: hidden;
+    align-self: start;
+  }
+  .brand, .tag { flex: 0 0 auto; }
+  .tag { margin: 4px 0 18px; }
+  .nav {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding: 2px 4px 10px 0;
+    scrollbar-width: thin;
+    scrollbar-color: #35536d transparent;
+  }
+  .nav button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 42px;
+    flex: 0 0 auto;
+    padding: 10px 12px;
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  .side-note {
+    position: static;
+    flex: 0 0 auto;
+    margin-top: 10px;
+    width: 100%;
+    max-height: 112px;
+    overflow: auto;
+    padding: 10px 11px;
+    line-height: 1.45;
+  }
+  .main { min-width: 0; }
+}
+@media (min-width:901px) and (max-height:720px) {
+  .sidebar { padding-top: 12px; }
+  .tag { margin-bottom: 8px; }
+  .nav { gap: 2px; }
+  .nav button { min-height: 36px; padding-top: 7px; padding-bottom: 7px; }
+  .side-note { max-height: 76px; font-size: 11px; }
+}
+@media (min-width:701px) and (max-width:900px) {
+  .sidebar {
+    display: block;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .nav {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding: 2px 0 8px;
+  }
+  .nav button { flex: 0 0 auto; white-space: nowrap; }
+  .side-note { display: none; }
+}
+@media (max-width:700px) {
+  .sidebar {
+    display: block;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .nav {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    width: 100%;
+  }
+  .side-note { display: none; }
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">⚗ CHEMIA <span>AI</span></div><div class="tag">KHÁM PHÁ THẾ GIỚI HÓA HỌC</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-view="home">⌂ Tổng quan</button>
+    <button data-view="search">⌕ Tra cứu hóa chất</button>
+    <button data-view="elements">▦ Bảng tuần hoàn</button>
+    <button data-view="calculator">∑ Máy tính hóa học</button>
+    <button data-view="tutor">✦ Gia sư Hóa</button>
+    <button data-view="lab">⚗ Phòng thí nghiệm ảo</button>
+    <button data-view="quiz">◇ Kiểm tra kiến thức</button>
+    <button data-view="flash">▤ Flashcards</button>
+    <button data-view="equations">⚖ Cân bằng PTHH</button>
+    <button data-view="periodic">⌘ Tra cứu theo nhóm</button>
+    <button data-view="isotopes">◉ Đồng vị</button>
+    <button data-view="units">⇄ Đổi đơn vị</button>
+    <button data-view="study">▣ Lộ trình học</button>
+    <button data-view="glossary">📖 Từ điển Hóa</button>
+    <button data-view="organic">⬡ Nhận diện nhóm chức</button>
+    <button data-view="safety">🛡 An toàn phòng lab</button>
+    <button data-view="progress">▥ Tiến độ học</button>
+    <button data-view="notes">✎ Sổ tay</button>
+  </nav>
+  <div class="side-note">Dữ liệu hợp chất được tra cứu trực tuyến từ PubChem khi có kết nối mạng. Mô phỏng chỉ phục vụ học tập, không phải hướng dẫn thí nghiệm.</div>
+</aside>
+<main class="main">
+<header class="top"><div><h1 id="pageTitle">Chào mừng đến CHEMIA AI</h1><p>Học Hóa học trực quan — từ nguyên tử đến hợp chất.</p></div><div class="pill">● HỌC TẬP AN TOÀN</div></header>
+
+<section class="view active" id="home"><div class="grid">
+ <div class="card span3"><div class="muted">Nguyên tố trong bảng tuần hoàn</div><div class="stat">118</div><small class="muted">Từ Hydro đến Oganesson</small></div>
+ <div class="card span3"><div class="muted">Nguồn dữ liệu hợp chất</div><div class="stat">PubChem</div><small class="muted">Tra cứu theo tên, công thức, CID</small></div>
+ <div class="card span3"><div class="muted">Công cụ học tập</div><div class="stat">06+</div><small class="muted">Tính toán, quiz, flashcard, lab…</small></div>
+ <div class="card span3"><div class="muted">Chế độ</div><div class="stat">2D</div><small class="muted">Mô phỏng định tính</small></div>
+ <div class="card span7"><h2>🧭 Bắt đầu khám phá</h2><p>Tra cứu dữ liệu hóa chất trong cơ sở dữ liệu PubChem, xem công thức phân tử, khối lượng phân tử và liên kết đến hồ sơ gốc.</p><div class="row"><button class="primary" onclick="showView('search')">Tra cứu hóa chất</button><button onclick="showView('elements')">Mở bảng tuần hoàn</button><button onclick="showView('lab')">Vào phòng lab ảo</button></div></div>
+ <div class="card span5"><h2>✨ Mẹo học nhanh</h2><p>• Cân bằng phương trình bằng cách bảo toàn số nguyên tử mỗi nguyên tố.</p><p>• Đổi gam sang mol bằng công thức n = m/M.</p><p>• Phân biệt nguyên tố, đơn chất và hợp chất.</p></div>
+ <div class="card span12"><h2>Về thư viện hóa chất</h2><p>Không có danh sách tĩnh nào chứa mọi chất có thể tồn tại. PubChem là cơ sở dữ liệu lớn về các chất đã được ghi nhận; kết quả phụ thuộc dữ liệu và khả năng kết nối. CHEMIA AI không tuyên bố bao phủ mọi chất trong tự nhiên hay mọi chất giả thuyết.</p></div>
+</div></section>
+
+<section class="view" id="search"><div class="grid">
+ <div class="card span12"><h2>⌕ Thư viện hóa chất trực tuyến</h2><p>Tìm theo tên chất, tên thông dụng, công thức hoặc PubChem CID. Ví dụ: water, glucose, caffeine, sodium chloride, C6H12O6.</p>
+ <div class="row"><input class="field" id="chemQuery" placeholder="Nhập tên chất / công thức / CID…" onkeydown="if(event.key==='Enter')searchChem()"><button class="primary" onclick="searchChem()">Tìm kiếm</button></div>
+ <div class="row" style="margin-top:10px"><button onclick="quickSearch('water')">Water</button><button onclick="quickSearch('glucose')">Glucose</button><button onclick="quickSearch('caffeine')">Caffeine</button><button onclick="quickSearch('sodium chloride')">NaCl</button><button onclick="quickSearch('aspirin')">Aspirin</button></div>
+ <div id="chemStatus" class="muted" style="margin-top:12px">Nhập từ khóa để bắt đầu. Cần kết nối Internet để truy vấn PubChem.</div><div id="chemResults" class="result-list"></div></div>
+ <div class="card span12"><h3>Thông tin dữ liệu</h3><p>Tra cứu dùng PubChem PUG REST trực tiếp từ trình duyệt. Một số truy vấn có thể không trả kết quả nếu tên không rõ ràng, chất chưa có hồ sơ phù hợp hoặc dịch vụ tạm thời giới hạn yêu cầu.</p><div class="notice">Không dùng kết quả tra cứu để tự pha trộn hoặc thử nghiệm hóa chất. Hãy học qua dữ liệu và mô phỏng an toàn.</div></div>
+</div></section>
+
+<section class="view" id="elements"><div class="card">
+ <div class="periodic-head"><div><h2>▦ Bảng tuần hoàn nguyên tố</h2><p>Chạm vào một ô để xem thông tin nguyên tố. Trên điện thoại, vuốt ngang bảng để xem đầy đủ 18 nhóm.</p></div><span class="pill">118 NGUYÊN TỐ</span></div>
+ <div class="periodic-tools"><input class="field" id="elementFilter" placeholder="Tìm tên hoặc ký hiệu…" oninput="renderElements()" style="flex:1;min-width:160px"><select class="field" id="elementCategory" onchange="renderElements()"><option value="all">Tất cả nhóm</option><option value="alkali">Kim loại kiềm</option><option value="alkaline">Kiềm thổ</option><option value="transition">Kim loại chuyển tiếp</option><option value="post">Kim loại khác</option><option value="metalloid">Á kim</option><option value="nonmetal">Phi kim</option><option value="halogen">Halogen</option><option value="noble">Khí hiếm</option><option value="lanthanide">Họ Lanthanide</option><option value="actinide">Họ Actinide</option></select></div>
+ <div class="periodic-legend">
+ <span class="legend-item"><i class="legend-dot" style="background:#8c4b35"></i>Kim loại kiềm</span><span class="legend-item"><i class="legend-dot" style="background:#966a32"></i>Kiềm thổ</span><span class="legend-item"><i class="legend-dot" style="background:#286b75"></i>Chuyển tiếp</span><span class="legend-item"><i class="legend-dot" style="background:#537b4d"></i>Á kim</span><span class="legend-item"><i class="legend-dot" style="background:#317b62"></i>Phi kim</span><span class="legend-item"><i class="legend-dot" style="background:#66549b"></i>Halogen</span><span class="legend-item"><i class="legend-dot" style="background:#3d5fa1"></i>Khí hiếm</span></div>
+ <div class="table-wrap" style="max-height:none"><div id="periodicGrid" class="periodic-grid" aria-label="Bảng tuần hoàn tương tác"></div></div>
+ <div id="elementDetail" class="element-detail"><div class="element-detail-symbol">H</div><div><strong>Hydrogen</strong><div class="muted">Chạm vào một nguyên tố trong bảng để xem chi tiết.</div></div></div>
+ <div class="muted" style="font-size:12px;margin-top:10px">Khối lượng nguyên tử hiển thị dạng gần đúng; các giá trị trong ngoặc vuông là số khối của đồng vị sống lâu nhất thường được dùng để biểu diễn nguyên tố không có đồng vị bền.</div>
+ </div></section>
+
+<section class="view" id="calculator"><div class="grid">
+ <div class="card span6"><h2>∑ Tính số mol</h2><p>n = m / M</p><label class="muted">Khối lượng m (gam)</label><input class="field wide" id="mass" type="number" min="0" placeholder="Ví dụ: 18"><label class="muted">Khối lượng mol M (g/mol)</label><input class="field wide" id="molarMass" type="number" min="0" placeholder="Ví dụ: 18"><button class="primary" style="margin-top:12px" onclick="calcMoles()">Tính số mol</button><div id="moleResult" class="stat"></div></div>
+ <div class="card span6"><h2>Nồng độ mol</h2><p>C = n / V (V tính bằng lít)</p><label class="muted">Số mol n (mol)</label><input class="field wide" id="moles" type="number" min="0" placeholder="Ví dụ: 0.5"><label class="muted">Thể tích V (lít)</label><input class="field wide" id="volume" type="number" min="0" placeholder="Ví dụ: 2"><button class="primary" style="margin-top:12px" onclick="calcConcentration()">Tính nồng độ</button><div id="concResult" class="stat"></div></div>
+ <div class="card span12"><h2>Công thức thường dùng</h2><p><span class="formula">n = m/M</span> — số mol; <span class="formula">Cₘ = n/V</span> — nồng độ mol; <span class="formula">D = m/V</span> — khối lượng riêng; <span class="formula">N = n × Nₐ</span> — số hạt.</p></div>
+</div></section>
+
+<section class="view" id="tutor"><div class="card"><h2>✦ Gia sư Hóa học</h2><p>Đặt câu hỏi về kiến thức Hóa học phổ thông. Trợ lý ngoại tuyến này đưa gợi ý học tập cơ bản; chưa kết nối mô hình AI.</p><div class="chat" id="chat"><div class="bubble">Xin chào! Bạn muốn ôn tập chủ đề nào: nguyên tử, liên kết hóa học, mol, axit–bazơ hay phản ứng hóa học?</div></div><div class="row"><input class="field" id="tutorInput" placeholder="Nhập câu hỏi…" onkeydown="if(event.key==='Enter')askTutor()"><button class="primary" onclick="askTutor()">Gửi</button></div><div class="notice">Đây là trợ lý quy tắc mẫu, không phải AI hội thoại trực tuyến. Hãy kiểm tra lại kiến thức với sách giáo khoa hoặc giáo viên.</div></div></section>
+
+<section class="view" id="lab"><div class="grid">
+ <div class="card span5"><h2>⚗ Kho chất mô phỏng</h2><p>Chọn một chất để thêm vào bàn mô phỏng.</p><div id="substanceButtons" class="result-list"></div></div>
+ <div class="card span7"><h2>Bàn thí nghiệm ảo</h2><div class="lab-zone" id="labZone"><div class="muted">Chọn chất ở bên trái để hiển thị mô hình cốc ảo.</div></div><div class="row" style="margin-top:12px"><button onclick="clearLab()">Dọn bàn</button><button class="primary" onclick="showReaction()">Xem phản ứng mẫu</button></div><div id="labMessage" class="muted" style="margin-top:12px"></div></div>
+ <div class="card span12"><h3>Phản ứng mẫu trong sách giáo khoa</h3><p class="formula">HCl + NaOH → NaCl + H₂O</p><p class="formula">AgNO₃ + NaCl → AgCl↓ + NaNO₃</p><p class="formula">CaCO₃ → CaO + CO₂ (đun nóng, chỉ minh họa phương trình)</p><div class="notice safe">Đây chỉ là hình minh họa kiến thức và phương trình đã cân bằng. Không thực hiện pha trộn, đun nóng hoặc thử nghiệm hóa chất ngoài đời.</div></div>
+</div></section>
+
+<section class="view" id="quiz"><div class="card"><h2>◇ Kiểm tra kiến thức nhanh</h2><div id="quizArea"></div><div class="row"><button class="primary" onclick="nextQuestion()">Câu tiếp theo</button><span id="quizScore" class="muted"></span></div></div></section>
+<section class="view" id="flash"><div class="card"><h2>▤ Flashcards Hóa học</h2><p>Nhấn vào thẻ để lật mặt sau.</p><div class="flash" id="flashCard" onclick="flipFlash()">Mol là gì?</div><div class="row" style="justify-content:center;margin-top:12px"><button onclick="prevFlash()">← Trước</button><button class="primary" onclick="flipFlash()">Lật thẻ</button><button onclick="nextFlash()">Tiếp →</button></div><p id="flashCount" class="muted" style="text-align:center"></p></div></section>
+
+<section class="view" id="equations"><div class="card"><h2>⚖ Cân bằng phương trình hóa học</h2><p>Nhập phương trình dạng công thức, dùng dấu = hoặc →. Công cụ hỗ trợ một số phương trình phổ thông đơn giản.</p><div class="row"><input class="field" id="eqInput" placeholder="Ví dụ: H2 + O2 -> H2O"><button class="primary" onclick="balanceEquation()">Cân bằng</button></div><div id="eqOutput" class="result-list"></div><div class="notice">Công cụ học tập thử nghiệm, có thể chưa xử lý được phương trình phức tạp hoặc ion đa nguyên tử.</div></div></section>
+
+<section class="view" id="periodic"><div class="card"><h2>⌘ Tra cứu nhanh theo nhóm nguyên tố</h2><p>Chọn nhóm để lọc các nguyên tố tiêu biểu. Đây là phân loại học tập đơn giản.</p><div class="row"><select class="field" id="groupSelect" onchange="filterGroup()"><option value="all">Tất cả</option><option value="nonmetal">Phi kim</option><option value="alkali">Kim loại kiềm</option><option value="alkaline">Kim loại kiềm thổ</option><option value="halogen">Halogen</option><option value="noble">Khí hiếm</option><option value="transition">Kim loại chuyển tiếp</option><option value="metalloid">Á kim</option></select></div><div id="groupResults" class="result-list"></div></div></section>
+
+<section class="view" id="isotopes"><div class="grid"><div class="card span6"><h2>◉ Tìm hiểu đồng vị</h2><p>Đồng vị là các nguyên tử cùng nguyên tố có cùng số proton nhưng khác số neutron.</p><label class="muted">Số proton (Z)</label><input class="field wide" id="isoZ" type="number" min="1" value="6"><label class="muted">Số khối (A)</label><input class="field wide" id="isoA" type="number" min="1" value="12"><button class="primary" style="margin-top:12px" onclick="calcIsotope()">Tính số neutron</button><div id="isoResult" class="stat"></div></div><div class="card span6"><h3>Ví dụ thường gặp</h3><p><b>Carbon-12:</b> 6 proton, 6 neutron.</p><p><b>Carbon-14:</b> 6 proton, 8 neutron.</p><p><b>Hydrogen-1 và Hydrogen-2:</b> cùng 1 proton, lần lượt 0 và 1 neutron.</p></div></div></section>
+
+<section class="view" id="units"><div class="card"><h2>⇄ Bộ đổi đơn vị</h2><p>Chuyển đổi các đơn vị cơ bản thường gặp trong học Hóa.</p><div class="row"><input class="field" id="unitValue" type="number" value="1"><select class="field" id="unitType"><option value="g-mg">Gam → miligam</option><option value="mg-g">Miligam → gam</option><option value="L-mL">Lít → mililít</option><option value="mL-L">Mililít → lít</option><option value="mol-mmol">Mol → milimol</option><option value="mmol-mol">Milimol → mol</option><option value="C-K">°C → K</option><option value="K-C">K → °C</option></select><button class="primary" onclick="convertUnit()">Đổi</button></div><div id="unitResult" class="stat" style="margin-top:15px"></div></div></section>
+
+<section class="view" id="study"><div class="card"><h2>▣ Lộ trình học Hóa học</h2><p>Đánh dấu các chủ đề đã ôn tập. Tiến độ được lưu trong trình duyệt của thiết bị này.</p><div id="studyTasks" class="result-list"></div><div class="row" style="margin-top:12px"><button onclick="resetStudy()">Đặt lại tiến độ</button><span id="studyPercent" class="stat"></span></div></div></section>
+
+<section class="view" id="glossary"><div class="card"><h2>📖 Từ điển thuật ngữ Hóa học</h2><input class="field wide" id="glossarySearch" placeholder="Tìm thuật ngữ…" oninput="renderGlossary()"><div id="glossaryItems" class="result-list"></div></div></section>
+
+<section class="view" id="organic"><div class="card"><h2>⬡ Nhận diện nhóm chức hữu cơ</h2><p>Chọn nhóm chức để xem đặc điểm và ví dụ thường gặp.</p><select class="field wide" id="functionalSelect" onchange="showFunctional()"><option value="oh">Hydroxyl (–OH)</option><option value="cooh">Carboxyl (–COOH)</option><option value="cho">Aldehyde (–CHO)</option><option value="co">Carbonyl (>C=O)</option><option value="nh2">Amino (–NH₂)</option><option value="ester">Ester (–COO–)</option></select><div id="functionalInfo" class="result-list"></div></div></section>
+
+<section class="view" id="safety"><div class="card"><h2>🛡 Kiến thức an toàn phòng thí nghiệm</h2><p>Các nguyên tắc an toàn cơ bản khi học Hóa trong môi trường có người hướng dẫn.</p><div class="result-list">
+<div class="result"><div><strong>Đọc nhãn và ký hiệu cảnh báo</strong><small>Luôn nhận biết thông tin nguy hại trên nhãn hóa chất trước khi học.</small></div><span class="chip">Cơ bản</span></div>
+<div class="result"><div><strong>Sử dụng bảo hộ phù hợp</strong><small>Tuân thủ hướng dẫn của giáo viên và quy định phòng thí nghiệm.</small></div><span class="chip">Cơ bản</span></div>
+<div class="result"><div><strong>Không tự ý trộn hóa chất</strong><small>Không thử nghiệm ngoài kế hoạch được người có chuyên môn phê duyệt.</small></div><span class="chip">Quan trọng</span></div>
+<div class="result"><div><strong>Báo ngay sự cố</strong><small>Khi đổ tràn, tiếp xúc ngoài ý muốn hoặc có dấu hiệu bất thường, báo giáo viên/phụ trách ngay.</small></div><span class="chip">Quan trọng</span></div>
+<div class="result"><div><strong>Không ăn uống trong phòng lab</strong><small>Không nếm hóa chất; không dùng dụng cụ thí nghiệm cho mục đích ăn uống.</small></div><span class="chip">Cơ bản</span></div>
+</div><div class="notice safe">Nếu có sự cố, tránh tự xử lý khi chưa được huấn luyện. Làm theo quy trình khẩn cấp tại cơ sở và hướng dẫn của người phụ trách.</div></div></section>
+
+<section class="view" id="progress"><div class="grid"><div class="card span4"><h2>▥ Tổng quan tiến độ</h2><div class="stat" id="progressValue">0%</div><p>Hoàn thành lộ trình học</p></div><div class="card span8"><h2>Thống kê sử dụng</h2><p id="progressDetails">Đánh dấu chủ đề trong mục Lộ trình học để cập nhật tiến độ.</p><button class="primary" onclick="showView('study')">Mở lộ trình</button></div></div></section>
+
+<section class="view" id="notes"><div class="card"><h2>✎ Sổ tay Hóa học cá nhân</h2><p>Ghi công thức, định nghĩa hoặc điều cần nhớ. Nội dung được lưu trên trình duyệt của thiết bị này.</p><textarea class="field wide" id="notesText" rows="10" placeholder="Ví dụ: n = m/M; C = n/V…"></textarea><div class="row" style="margin-top:10px"><button class="primary" onclick="saveNotes()">Lưu ghi chú</button><button onclick="clearNotes()">Xóa ghi chú</button><span id="notesStatus" class="muted"></span></div></div></section>
+
+<div class="footer">CHEMIA AI • Công cụ học tập Hóa học • Dữ liệu trực tuyến có thể thay đổi theo nguồn cung cấp.</div>
+</main></div>
+<script>
+const elements=[
+["H","Hydrogen",1,"1.008"],["He","Helium",2,"4.0026"],["Li","Lithium",3,"6.94"],["Be","Beryllium",4,"9.0122"],["B","Boron",5,"10.81"],["C","Carbon",6,"12.011"],["N","Nitrogen",7,"14.007"],["O","Oxygen",8,"15.999"],["F","Fluorine",9,"18.998"],["Ne","Neon",10,"20.180"],["Na","Sodium",11,"22.990"],["Mg","Magnesium",12,"24.305"],["Al","Aluminium",13,"26.982"],["Si","Silicon",14,"28.085"],["P","Phosphorus",15,"30.974"],["S","Sulfur",16,"32.06"],["Cl","Chlorine",17,"35.45"],["Ar","Argon",18,"39.948"],["K","Potassium",19,"39.098"],["Ca","Calcium",20,"40.078"],["Sc","Scandium",21,"44.956"],["Ti","Titanium",22,"47.867"],["V","Vanadium",23,"50.942"],["Cr","Chromium",24,"51.996"],["Mn","Manganese",25,"54.938"],["Fe","Iron",26,"55.845"],["Co","Cobalt",27,"58.933"],["Ni","Nickel",28,"58.693"],["Cu","Copper",29,"63.546"],["Zn","Zinc",30,"65.38"],["Ga","Gallium",31,"69.723"],["Ge","Germanium",32,"72.630"],["As","Arsenic",33,"74.922"],["Se","Selenium",34,"78.971"],["Br","Bromine",35,"79.904"],["Kr","Krypton",36,"83.798"],["Rb","Rubidium",37,"85.468"],["Sr","Strontium",38,"87.62"],["Y","Yttrium",39,"88.906"],["Zr","Zirconium",40,"91.224"],["Nb","Niobium",41,"92.906"],["Mo","Molybdenum",42,"95.95"],["Tc","Technetium",43,"[98]"],["Ru","Ruthenium",44,"101.07"],["Rh","Rhodium",45,"102.91"],["Pd","Palladium",46,"106.42"],["Ag","Silver",47,"107.87"],["Cd","Cadmium",48,"112.41"],["In","Indium",49,"114.82"],["Sn","Tin",50,"118.71"],["Sb","Antimony",51,"121.76"],["Te","Tellurium",52,"127.60"],["I","Iodine",53,"126.90"],["Xe","Xenon",54,"131.29"],["Cs","Caesium",55,"132.91"],["Ba","Barium",56,"137.33"],["La","Lanthanum",57,"138.91"],["Ce","Cerium",58,"140.12"],["Pr","Praseodymium",59,"140.91"],["Nd","Neodymium",60,"144.24"],["Pm","Promethium",61,"[145]"],["Sm","Samarium",62,"150.36"],["Eu","Europium",63,"151.96"],["Gd","Gadolinium",64,"157.25"],["Tb","Terbium",65,"158.93"],["Dy","Dysprosium",66,"162.50"],["Ho","Holmium",67,"164.93"],["Er","Erbium",68,"167.26"],["Tm","Thulium",69,"168.93"],["Yb","Ytterbium",70,"173.05"],["Lu","Lutetium",71,"174.97"],["Hf","Hafnium",72,"178.49"],["Ta","Tantalum",73,"180.95"],["W","Tungsten",74,"183.84"],["Re","Rhenium",75,"186.21"],["Os","Osmium",76,"190.23"],["Ir","Iridium",77,"192.22"],["Pt","Platinum",78,"195.08"],["Au","Gold",79,"196.97"],["Hg","Mercury",80,"200.59"],["Tl","Thallium",81,"204.38"],["Pb","Lead",82,"207.2"],["Bi","Bismuth",83,"208.98"],["Po","Polonium",84,"[209]"],["At","Astatine",85,"[210]"],["Rn","Radon",86,"[222]"],["Fr","Francium",87,"[223]"],["Ra","Radium",88,"[226]"],["Ac","Actinium",89,"[227]"],["Th","Thorium",90,"232.04"],["Pa","Protactinium",91,"231.04"],["U","Uranium",92,"238.03"],["Np","Neptunium",93,"[237]"],["Pu","Plutonium",94,"[244]"],["Am","Americium",95,"[243]"],["Cm","Curium",96,"[247]"],["Bk","Berkelium",97,"[247]"],["Cf","Californium",98,"[251]"],["Es","Einsteinium",99,"[252]"],["Fm","Fermium",100,"[257]"],["Md","Mendelevium",101,"[258]"],["No","Nobelium",102,"[259]"],["Lr","Lawrencium",103,"[266]"],["Rf","Rutherfordium",104,"[267]"],["Db","Dubnium",105,"[268]"],["Sg","Seaborgium",106,"[269]"],["Bh","Bohrium",107,"[270]"],["Hs","Hassium",108,"[277]"],["Mt","Meitnerium",109,"[278]"],["Ds","Darmstadtium",110,"[281]"],["Rg","Roentgenium",111,"[282]"],["Cn","Copernicium",112,"[285]"],["Nh","Nihonium",113,"[286]"],["Fl","Flerovium",114,"[289]"],["Mc","Moscovium",115,"[290]"],["Lv","Livermorium",116,"[293]"],["Ts","Tennessine",117,"[294]"],["Og","Oganesson",118,"[294]"]];
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));const names={home:'Chào mừng đến CHEMIA AI',search:'Thư viện hóa chất trực tuyến',elements:'Bảng tuần hoàn',calculator:'Máy tính hóa học',tutor:'Gia sư Hóa học',lab:'Phòng thí nghiệm ảo',quiz:'Kiểm tra kiến thức',flash:'Flashcards',equations:'Cân bằng phương trình',periodic:'Tra cứu theo nhóm',isotopes:'Đồng vị',units:'Đổi đơn vị',study:'Lộ trình học',glossary:'Từ điển Hóa',organic:'Nhóm chức hữu cơ',safety:'An toàn phòng lab',progress:'Tiến độ học',notes:'Sổ tay Hóa học'};document.getElementById('pageTitle').textContent=names[id];}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+
+const elementPositions={
+1:[1,1],2:[1,18],3:[2,1],4:[2,2],5:[2,13],6:[2,14],7:[2,15],8:[2,16],9:[2,17],10:[2,18],
+11:[3,1],12:[3,2],13:[3,13],14:[3,14],15:[3,15],16:[3,16],17:[3,17],18:[3,18],
+19:[4,1],20:[4,2],21:[4,3],22:[4,4],23:[4,5],24:[4,6],25:[4,7],26:[4,8],27:[4,9],28:[4,10],29:[4,11],30:[4,12],31:[4,13],32:[4,14],33:[4,15],34:[4,16],35:[4,17],36:[4,18],
+37:[5,1],38:[5,2],39:[5,3],40:[5,4],41:[5,5],42:[5,6],43:[5,7],44:[5,8],45:[5,9],46:[5,10],47:[5,11],48:[5,12],49:[5,13],50:[5,14],51:[5,15],52:[5,16],53:[5,17],54:[5,18],
+55:[6,1],56:[6,2],72:[6,4],73:[6,5],74:[6,6],75:[6,7],76:[6,8],77:[6,9],78:[6,10],79:[6,11],80:[6,12],81:[6,13],82:[6,14],83:[6,15],84:[6,16],85:[6,17],86:[6,18],
+87:[7,1],88:[7,2],104:[7,4],105:[7,5],106:[7,6],107:[7,7],108:[7,8],109:[7,9],110:[7,10],111:[7,11],112:[7,12],113:[7,13],114:[7,14],115:[7,15],116:[7,16],117:[7,17],118:[7,18]
+};
+for(let z=57;z<=71;z++)elementPositions[z]=[9,z-54];
+for(let z=89;z<=103;z++)elementPositions[z]=[10,z-86];
+const elementTypes={
+alkali:['Li','Na','K','Rb','Cs','Fr'],alkaline:['Be','Mg','Ca','Sr','Ba','Ra'],
+halogen:['F','Cl','Br','I','At','Ts'],noble:['He','Ne','Ar','Kr','Xe','Rn','Og'],
+metalloid:['B','Si','Ge','As','Sb','Te','Po'],
+nonmetal:['H','C','N','O','P','S','Se'],
+lanthanide:elements.filter(e=>e[2]>=57&&e[2]<=71).map(e=>e[0]),
+actinide:elements.filter(e=>e[2]>=89&&e[2]<=103).map(e=>e[0]),
+post:['Al','Ga','In','Sn','Tl','Pb','Bi','Nh','Fl','Mc','Lv'],
+transition:['Sc','Ti','V','Cr','Mn','Fe','Co','Ni','Cu','Zn','Y','Zr','Nb','Mo','Tc','Ru','Rh','Pd','Ag','Cd','Hf','Ta','W','Re','Os','Ir','Pt','Au','Hg','Rf','Db','Sg','Bh','Hs','Mt','Ds','Rg','Cn']
+};
+function typeOfElement(sym){for(const [k,v] of Object.entries(elementTypes))if(v.includes(sym))return k;return 'post'}
+function renderElements(){
+ let q=(document.getElementById('elementFilter')?.value||'').toLowerCase();
+ let cat=document.getElementById('elementCategory')?.value||'all';
+ let grid=document.getElementById('periodicGrid');
+ let visible=elements.filter(e=>e.join(' ').toLowerCase().includes(q)&&(cat==='all'||typeOfElement(e[0])===cat));
+ grid.innerHTML=visible.map(e=>{let pos=elementPositions[e[2]]||[8,1],type=typeOfElement(e[0]);return `<button class="element-tile ${type}" style="grid-row:${pos[0]};grid-column:${pos[1]}" onclick="selectElement(${e[2]})" title="${e[1]}"><span class="z">${e[2]}</span><span class="sym">${e[0]}</span><span class="ename">${e[1]}</span></button>`}).join('');
+ if(!visible.length)grid.innerHTML='<div class="muted">Không tìm thấy nguyên tố phù hợp.</div>';
+}
+function selectElement(z){let e=elements.find(x=>x[2]===z);if(!e)return;let type=typeOfElement(e[0]);let labels={alkali:'Kim loại kiềm',alkaline:'Kim loại kiềm thổ',transition:'Kim loại chuyển tiếp',post:'Kim loại khác',metalloid:'Á kim',nonmetal:'Phi kim',halogen:'Halogen',noble:'Khí hiếm',lanthanide:'Họ Lanthanide',actinide:'Họ Actinide'};document.getElementById('elementDetail').innerHTML=`<div class="element-detail-symbol">${e[0]}</div><div><strong>${e[1]}</strong><div class="muted">Số hiệu nguyên tử: ${e[2]} · Nguyên tử khối: ${e[3]}</div><span class="chip">${labels[type]||'Nguyên tố'}</span></div>`}
+
+renderElements();
+renderElements();
+async function searchChem(){let q=document.getElementById('chemQuery').value.trim();if(!q)return;let status=document.getElementById('chemStatus'),out=document.getElementById('chemResults');status.textContent='Đang truy vấn PubChem…';out.innerHTML='';try{let encoded=encodeURIComponent(q);let r=await fetch(`https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encoded}/property/MolecularFormula,MolecularWeight,IUPACName/JSON`);if(!r.ok)throw new Error(r.status===404?'Không tìm thấy hồ sơ phù hợp.':'PubChem tạm thời không phản hồi ('+r.status+').');let data=await r.json();let props=data.PropertyTable.Properties.slice(0,12);status.textContent=`Tìm thấy ${props.length} kết quả đầu tiên. Nguồn: PubChem.`;out.innerHTML=props.map(p=>`<div class="result"><div><strong>${escapeHtml(p.IUPACName||'Chưa có tên IUPAC')}</strong><small>CID: ${p.CID} · Công thức: <b>${escapeHtml(p.MolecularFormula||'—')}</b> · M: ${p.MolecularWeight||'—'} g/mol</small></div><a target="_blank" rel="noopener" href="https://pubchem.ncbi.nlm.nih.gov/compound/${p.CID}">Mở hồ sơ ↗</a></div>`).join('')}catch(e){status.textContent=e.message+' Kiểm tra kết nối hoặc thử tên tiếng Anh / công thức khác.'}}
+function quickSearch(q){document.getElementById('chemQuery').value=q;searchChem()}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function calcMoles(){let m=+mass.value,M=+molarMass.value;moleResult.textContent=(m>=0&&M>0)?(m/M).toFixed(5)+' mol':'Nhập m ≥ 0 và M > 0'}
+function calcConcentration(){let n=+moles.value,V=+volume.value;concResult.textContent=(n>=0&&V>0)?(n/V).toFixed(5)+' mol/L':'Nhập n ≥ 0 và V > 0'}
+function askTutor(){let inp=document.getElementById('tutorInput'),q=inp.value.trim();if(!q)return;let chat=document.getElementById('chat');chat.innerHTML+=`<div class="bubble me">${escapeHtml(q)}</div>`;let s=q.toLowerCase(),a='Hãy xác định dữ kiện, viết công thức liên quan, thay số kèm đơn vị và kiểm tra kết quả.';if(s.includes('mol'))a='Mol là lượng chất chứa khoảng 6,022 × 10²³ thực thể. Công thức thường dùng: n = m/M, trong đó m là khối lượng và M là khối lượng mol.';else if(s.includes('axit')||s.includes('bazơ')||s.includes('base'))a='Theo cách học phổ thông: axit thường tạo ion H⁺ trong nước; bazơ thường tạo ion OH⁻ trong nước. Có nhiều định nghĩa sâu hơn như Brønsted–Lowry và Lewis.';else if(s.includes('nguyên tử'))a='Nguyên tử gồm hạt nhân (proton, neutron) và electron ở vùng không gian xung quanh. Số proton xác định nguyên tố.';else if(s.includes('cân bằng'))a='Cân bằng phương trình bằng cách điều chỉnh hệ số trước công thức, không thay đổi chỉ số trong công thức hóa học.';else if(s.includes('liên kết'))a='Liên kết hóa học giúp các nguyên tử/ion gắn với nhau; các loại thường học gồm liên kết ion, cộng hóa trị và kim loại.';chat.innerHTML+=`<div class="bubble">${a}</div>`;chat.scrollTop=chat.scrollHeight;inp.value=''}
+const substances=['H₂O — nước (mô hình)','NaCl — natri clorua (mô hình)','HCl — axit clohidric (nhãn mô phỏng)','NaOH — natri hiđroxit (nhãn mô phỏng)','AgNO₃ — bạc nitrat (nhãn mô phỏng)','CaCO₃ — canxi cacbonat (mô hình)'];let added=[];
+function renderSubstances(){document.getElementById('substanceButtons').innerHTML=substances.map((s,i)=>`<button onclick="addSubstance(${i})">${s}</button>`).join('')}
+function addSubstance(i){if(added.length>=4){document.getElementById('labMessage').textContent='Bàn mô phỏng tối đa 4 biểu tượng.';return}added.push(substances[i]);document.getElementById('labZone').innerHTML=added.map(s=>`<div class="beaker">⚗<small>${s.split(' — ')[0]}</small></div>`).join('');document.getElementById('labMessage').textContent='Đã thêm biểu tượng vào mô phỏng. Không có phản ứng thực tế nào diễn ra.'}
+function clearLab(){added=[];document.getElementById('labZone').innerHTML='<div class="muted">Bàn mô phỏng đã được dọn.</div>';document.getElementById('labMessage').textContent=''}
+function showReaction(){document.getElementById('labMessage').textContent='Phương trình minh họa: HCl + NaOH → NaCl + H₂O. Đây là nội dung lý thuyết, không phải chỉ dẫn pha trộn.'}
+renderSubstances();
+const questions=[['Số hiệu nguyên tử bằng số hạt nào trong hạt nhân nguyên tử trung hòa?',['Proton','Neutron','Electron','Proton + neutron'],0],['Công thức tính số mol từ khối lượng là gì?',['n = M/m','n = m/M','n = m×M','n = V/m'],1],['Ký hiệu hóa học của vàng là gì?',['Ag','Fe','Au','Al'],2],['Dung dịch có pH nhỏ hơn 7 thường có tính gì?',['Bazơ','Axit','Trung tính','Không xác định'],1],['Trong phương trình hóa học, khi cân bằng ta được thay đổi gì?',['Chỉ số','Ký hiệu nguyên tố','Hệ số','Công thức chất'],2]];let qi=0,score=0,answered=false;
+function drawQuestion(){let q=questions[qi];document.getElementById('quizArea').innerHTML=`<h3>Câu ${qi+1}/${questions.length}: ${q[0]}</h3>${q[1].map((o,i)=>`<button class="quiz-option" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}<p id="quizFeedback" class="muted"></p>`;document.getElementById('quizScore').textContent=`Điểm: ${score}`}
+function answerQuiz(i){if(answered)return;answered=true;let correct=questions[qi][2];if(i===correct)score++;document.getElementById('quizFeedback').textContent=i===correct?'Chính xác!':'Chưa đúng. Đáp án: '+questions[qi][1][correct];document.getElementById('quizScore').textContent=`Điểm: ${score}`;document.querySelectorAll('.quiz-option').forEach(b=>b.disabled=true)}
+function nextQuestion(){if(qi===questions.length-1){qi=0;score=0}else qi++;answered=false;drawQuestion()}
+drawQuestion();
+const cards=[['Mol là gì?','Đơn vị đo lượng chất trong Hệ SI.'],['Số Avogadro gần bằng bao nhiêu?','6,022 × 10²³ mol⁻¹.'],['Công thức tính số mol từ khối lượng?','n = m/M.'],['Ký hiệu của Natri?','Na.'],['Liên kết ion hình thành chủ yếu do đâu?','Lực hút tĩnh điện giữa các ion trái dấu.']];let fi=0,flipped=false;
+function drawFlash(){document.getElementById('flashCard').textContent=cards[fi][flipped?1:0];document.getElementById('flashCount').textContent=`Thẻ ${fi+1}/${cards.length}`}
+function flipFlash(){flipped=!flipped;drawFlash()}function nextFlash(){fi=(fi+1)%cards.length;flipped=false;drawFlash()}function prevFlash(){fi=(fi+cards.length-1)%cards.length;flipped=false;drawFlash()}drawFlash();
+
+// ===== 10 tiện ích bổ sung =====
+const groupMap={
+nonmetal:['H','C','N','O','P','S','Se'],alkali:['Li','Na','K','Rb','Cs','Fr'],
+alkaline:['Be','Mg','Ca','Sr','Ba','Ra'],halogen:['F','Cl','Br','I','At','Ts'],
+noble:['He','Ne','Ar','Kr','Xe','Rn','Og'],
+transition:['Sc','Ti','V','Cr','Mn','Fe','Co','Ni','Cu','Zn','Ag','Au','Pt'],
+metalloid:['B','Si','Ge','As','Sb','Te']
+};
+function filterGroup(){let g=document.getElementById('groupSelect').value,arr=g==='all'?elements:elements.filter(e=>(groupMap[g]||[]).includes(e[0]));document.getElementById('groupResults').innerHTML=arr.map(e=>`<div class="result"><div><strong><span class="element">${e[0]}</span> — ${e[1]}</strong><small>Số hiệu nguyên tử: ${e[2]} · Khối lượng: ${e[3]}</small></div></div>`).join('')}
+filterGroup();
+function calcIsotope(){let z=Number(document.getElementById('isoZ').value),a=Number(document.getElementById('isoA').value),out=document.getElementById('isoResult');out.textContent=Number.isInteger(z)&&Number.isInteger(a)&&z>0&&a>=z?`Số neutron = ${a-z}`:'Kiểm tra: A và Z phải là số nguyên dương, A ≥ Z.'}
+function convertUnit(){let x=Number(document.getElementById('unitValue').value),t=document.getElementById('unitType').value,factors={'g-mg':[1000,'mg'],'mg-g':[.001,'g'],'L-mL':[1000,'mL'],'mL-L':[.001,'L'],'mol-mmol':[1000,'mmol'],'mmol-mol':[.001,'mol'],'C-K':[null,'K'],'K-C':[null,'°C']};let y=t==='C-K'?x+273.15:t==='K-C'?x-273.15:x*factors[t][0];document.getElementById('unitResult').textContent=Number.isFinite(x)?`${y.toLocaleString('vi-VN',{maximumFractionDigits:6})} ${factors[t][1]}`:'Hãy nhập một số hợp lệ.'}
+const glossary=[
+['Nguyên tử','Hạt nhỏ nhất của một nguyên tố vẫn giữ tính chất hóa học của nguyên tố đó.'],
+['Phân tử','Nhóm nguyên tử liên kết với nhau, tạo thành một đơn vị độc lập của chất.'],
+['Ion','Nguyên tử hoặc nhóm nguyên tử mang điện tích.'],
+['Mol','Đơn vị SI đo lượng chất.'],
+['Chất xúc tác','Chất làm thay đổi tốc độ phản ứng mà không bị tiêu hao tổng thể trong phản ứng.'],
+['Đồng vị','Các nguyên tử cùng số proton nhưng khác số neutron.'],
+['Oxi hóa','Quá trình nhường electron theo định nghĩa phản ứng oxi hóa-khử.'],
+['Khử','Quá trình nhận electron theo định nghĩa phản ứng oxi hóa-khử.'],
+['Axit','Theo Brønsted–Lowry, chất cho proton (H⁺).'],
+['Bazơ','Theo Brønsted–Lowry, chất nhận proton (H⁺).'],
+['Liên kết cộng hóa trị','Liên kết hình thành khi các nguyên tử dùng chung một hoặc nhiều cặp electron.'],
+['Nồng độ mol','Lượng chất tan tính bằng mol trên một đơn vị thể tích dung dịch, thường là mol/L.']
+];
+function renderGlossary(){let q=(document.getElementById('glossarySearch')?.value||'').toLowerCase();document.getElementById('glossaryItems').innerHTML=glossary.filter(x=>x.join(' ').toLowerCase().includes(q)).map(x=>`<div class="result"><div><strong>${x[0]}</strong><small>${x[1]}</small></div></div>`).join('')}
+renderGlossary();
+const funcInfo={oh:['Hydroxyl (–OH)','Có trong alcohol và phenol. Ví dụ minh họa: ethanol.'],cooh:['Carboxyl (–COOH)','Đặc trưng của acid carboxylic. Ví dụ: acetic acid.'],cho:['Aldehyde (–CHO)','Nhóm carbonyl ở đầu mạch carbon. Ví dụ: ethanal.'],co:['Carbonyl (>C=O)','Có trong aldehyde và ketone. Ví dụ: propanone.'],nh2:['Amino (–NH₂)','Thường gặp trong amine và amino acid. Ví dụ: methylamine.'],ester:['Ester (–COO–)','Nhóm chức của ester. Ví dụ: ethyl acetate.']};
+function showFunctional(){let x=funcInfo[document.getElementById('functionalSelect').value];document.getElementById('functionalInfo').innerHTML=`<div class="result"><div><strong>${x[0]}</strong><small>${x[1]}</small></div></div>`}
+showFunctional();
+const studyList=['Cấu tạo nguyên tử','Bảng tuần hoàn','Liên kết hóa học','Mol và khối lượng mol','Dung dịch và nồng độ','Axit – bazơ – muối','Phản ứng oxi hóa – khử','Hóa học hữu cơ'];
+function getStudy(){try{return JSON.parse(localStorage.getItem('chemiaStudy')||'{}')}catch(e){return {}}}
+function renderStudy(){let s=getStudy(),done=studyList.filter((_,i)=>s[i]).length,p=Math.round(done/studyList.length*100);document.getElementById('studyTasks').innerHTML=studyList.map((t,i)=>`<label class="result"><span><input type="checkbox" ${s[i]?'checked':''} onchange="toggleStudy(${i},this.checked)"> ${t}</span><small>${s[i]?'Đã hoàn thành':'Chưa hoàn thành'}</small></label>`).join('');document.getElementById('studyPercent').textContent=p+'%';document.getElementById('progressValue').textContent=p+'%';document.getElementById('progressDetails').textContent=`Đã hoàn thành ${done}/${studyList.length} chủ đề.`}
+function toggleStudy(i,v){let s=getStudy();s[i]=v;localStorage.setItem('chemiaStudy',JSON.stringify(s));renderStudy()}
+function resetStudy(){localStorage.removeItem('chemiaStudy');renderStudy()}
+renderStudy();
+document.getElementById('notesText').value=localStorage.getItem('chemiaNotes')||'';
+function saveNotes(){localStorage.setItem('chemiaNotes',document.getElementById('notesText').value);document.getElementById('notesStatus').textContent='Đã lưu trên thiết bị.'}
+function clearNotes(){if(confirm('Bạn có chắc muốn xóa toàn bộ ghi chú?')){document.getElementById('notesText').value='';localStorage.removeItem('chemiaNotes');document.getElementById('notesStatus').textContent='Đã xóa.'}}
+// Bộ cân bằng phương trình đơn giản: giải hệ số bằng số học hữu tỉ (phương trình có tối đa 6 chất).
+function gcd(a,b){return b?gcd(b,a%b):Math.abs(a)}
+function parseFormula(f){let tokens=f.match(/[A-Z][a-z]?|\\d+|\\(|\\)/g);if(!tokens||tokens.join('')!==f.replace(/\\s/g,''))return null;let i=0;function group(){let obj={};while(i<tokens.length&&tokens[i]!==')'){if(tokens[i]==='('){i++;let sub=group();if(tokens[i]!==')')throw Error();i++;let n=Number(tokens[i])||1;if(/^\\d+$/.test(tokens[i]||''))i++;Object.keys(sub).forEach(k=>obj[k]=(obj[k]||0)+sub[k]*n)}else if(/^[A-Z]/.test(tokens[i])){let el=tokens[i++],n=Number(tokens[i])||1;if(/^\\d+$/.test(tokens[i]||''))i++;obj[el]=(obj[el]||0)+n}else throw Error()}return obj}try{let o=group();if(i!==tokens.length)return null;return o}catch(e){return null}}
+function balanceEquation(){let raw=document.getElementById('eqInput').value.replace(/→|=/g,'->').replace(/\s/g,'');let sides=raw.split('->');let out=document.getElementById('eqOutput');if(sides.length!==2){out.textContent='Dùng định dạng chất + chất -> sản phẩm.';return}let left=sides[0].split('+'),right=sides[1].split('+'),forms=[...left,...right];if(forms.length>6||forms.some(x=>!parseFormula(x))){out.textContent='Không đọc được công thức hoặc phương trình có quá nhiều chất.';return}let atoms=[...new Set(forms.flatMap(f=>Object.keys(parseFormula(f))))];let matrix=atoms.map(a=>forms.map((f,j)=>(parseFormula(f)[a]||0)*(j<left.length?1:-1)));let n=forms.length,found=null;function detSolve(A,b){let m=A.map((r,i)=>[...r,b[i]]),N=b.length;for(let c=0;c<N;c++){let p=c;for(let r=c+1;r<N;r++)if(Math.abs(m[r][c])>Math.abs(m[p][c]))p=r;if(Math.abs(m[p][c])<1e-9)return null;[m[c],m[p]]=[m[p],m[c]];let v=m[c][c];for(let k=c;k<=N;k++)m[c][k]/=v;for(let r=0;r<N;r++)if(r!==c){v=m[r][c];for(let k=c;k<=N;k++)m[r][k]-=v*m[c][k]}}return m.map(r=>r[N])}
+for(let free=0;free<n;free++){let cols=Array.from({length:n},(_,i)=>i).filter(i=>i!==free);let A=matrix.slice(0,n-1).map(r=>cols.map(c=>r[c]));let b=matrix.slice(0,n-1).map(r=>-r[free]);let sol=detSolve(A,b);if(sol){let v=Array(n).fill(0);v[free]=1;cols.forEach((c,i)=>v[c]=sol[i]);if(v.every(x=>x>1e-8)||v.every(x=>x< -1e-8)){if(v[0]<0)v=v.map(x=>-x);let scale=10000;let ints=v.map(x=>Math.round(x*scale));let g=ints.reduce((a,b)=>gcd(a,b));ints=ints.map(x=>x/g);if(ints.every(x=>x>0)){found=ints;break}}}}
+if(!found){out.innerHTML='<div class="result">Chưa tìm được bộ hệ số phù hợp. Thử phương trình đơn giản hơn hoặc kiểm tra lại công thức.</div>';return}
+let l=left.map((f,i)=>(found[i]===1?'':found[i])+f).join(' + '),r=right.map((f,i)=>(found[i+left.length]===1?'':found[i+left.length])+f).join(' + ');out.innerHTML=`<div class="result"><div><strong class="formula">${l} → ${r}</strong><small>Đã tìm được bộ hệ số cân bằng.</small></div></div>`}
+
+</script>
+</body></html>
